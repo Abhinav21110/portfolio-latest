@@ -389,7 +389,7 @@ const Index = () => {
       <footer className="relative py-12 px-4 border-t border-border/50">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-muted-foreground">
-            © 2025 Abhinav Govind. All rights reserved.
+            © 2025 Abhinav Govind. All rights reserved.👌😁
           </p>
         </div>
       </footer>
