@@ -152,8 +152,8 @@ const Index = () => {
           
           <ScrollReveal delay={0.4}>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Crafting elegant solutions through code, design, and innovation.
-              Passionate about building experiences that matter.
+              Developing elegant solutions through code, design, and innovation.
+              Focused on building meaningful and effective user experiences.
             </p>
           </ScrollReveal>
           
@@ -207,7 +207,7 @@ const Index = () => {
           <ScrollReveal delay={0.2}>
             <div className="bg-card/40 backdrop-blur-xl border border-border rounded-2xl p-8 md:p-12">
               <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                I'm Abhinav Govind, a second-year B.Tech CSE (AI/ML) student at Neil Gogte Institute of Technology. I'm a passionate full-stack developer with a keen eye for design and a love for creating seamless digital experiences. With expertise spanning modern web technologies, I bring ideas to life through clean, efficient code.
+                I'm Abhinav Govind, a second-year B.Tech CSE (AI/ML) student at Neil Gogte Institute of Technology. As a full-stack developer, I specialize in creating seamless digital experiences with a focus on clean, efficient code and modern web technologies.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
                 When I'm not coding, you'll find me exploring my creative passions, like expressing myself through music. I believe that creativity in one area fuels innovation in others.
@@ -389,7 +389,7 @@ const Index = () => {
       <footer className="relative py-12 px-4 border-t border-border/50">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-muted-foreground">
-            © 2025 Abhinav Govind. Crafted with passion and precision.
+            © 2025 Abhinav Govind. All rights reserved.
           </p>
         </div>
       </footer>
