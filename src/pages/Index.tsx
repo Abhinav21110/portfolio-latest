@@ -3,7 +3,9 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { MovingBorderButton } from "@/components/ui/moving-border";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import DisplayCards from "@/components/ui/display-cards";
-import { Github, Linkedin, Mail, Code2, Briefcase, Heart, Keyboard, Music, Server, Database, Cloud, Palette, Layout, Smartphone } from "lucide-react";
+import { NavBar } from "@/components/ui/tubelight-navbar";
+import { TextEffect } from "@/components/ui/text-effect";
+import { Github, Linkedin, Mail, Code2, Briefcase, Heart, Keyboard, Music, Server, Database, Cloud, Palette, Layout, Smartphone, Home, User, FolderOpen, Phone, Lightbulb, Sparkles } from "lucide-react";
 
 const Index = () => {
   const scrollToSection = (id: string) => {
@@ -12,6 +14,15 @@ const Index = () => {
   };
 
   const scrollToProjects = () => scrollToSection('all-projects');
+
+  const navItems = [
+    { name: 'Home', url: '#hero', icon: Home },
+    { name: 'About', url: '#about', icon: User },
+    { name: 'Skills', url: '#skills', icon: Code2 },
+    { name: 'Projects', url: '#featured-projects', icon: FolderOpen },
+    { name: 'Passions', url: '#passions', icon: Music },
+    { name: 'Contact', url: '#contact', icon: Phone }
+  ];
 
   // Sample data - you can replace this with your actual data
   const skills = [
@@ -134,27 +145,42 @@ const Index = () => {
   return (
     <div className="relative min-h-screen">
       <ShaderAnimation />
+      <NavBar items={navItems} />
       
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4">
+      <section id="hero" className="relative min-h-screen flex items-center justify-center px-4">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           <ScrollReveal>
-            <h1 className="text-7xl md:text-8xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-pulse">
+            <TextEffect 
+              per='char' 
+              preset='blur'
+              as='h1'
+              className="text-7xl md:text-8xl font-bold text-primary"
+            >
               Abhinav Govind
-            </h1>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.2}>
-            <p className="text-2xl md:text-3xl text-muted-foreground">
+            <TextEffect
+              per='word'
+              preset='slide'
+              delay={0.3}
+              className="text-2xl md:text-3xl text-muted-foreground"
+            >
               Full Stack Developer & Creative Technologist
-            </p>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.4}>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Developing elegant solutions through code, design, and innovation.
-              Focused on building meaningful and effective user experiences.
-            </p>
+            <TextEffect
+              per='word'
+              preset='fade'
+              delay={0.5}
+              className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            >
+              Developing elegant solutions through code, design, and innovation. Focused on building meaningful and effective user experiences.
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.6}>
@@ -196,34 +222,53 @@ const Index = () => {
       </section>
 
       {/* About Section */}
-      <section className="relative py-32 px-4">
+      <section id="about" className="relative py-32 px-4">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <TextEffect 
+              per='word' 
+              preset='slide'
+              as='h2'
+              className="text-5xl md:text-6xl font-bold text-center mb-16 text-primary"
+            >
               About Me
-            </h2>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.2}>
             <div className="bg-card/40 backdrop-blur-xl border border-border rounded-2xl p-8 md:p-12">
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
+              <TextEffect
+                per='word'
+                preset='fade'
+                className="text-lg text-muted-foreground leading-relaxed mb-6"
+              >
                 I'm Abhinav Govind, a second-year B.Tech CSE (AI/ML) student at Neil Gogte Institute of Technology. As a full-stack developer, I specialize in creating seamless digital experiences with a focus on clean, efficient code and modern web technologies.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              </TextEffect>
+              <TextEffect
+                per='word'
+                preset='fade'
+                delay={0.3}
+                className="text-lg text-muted-foreground leading-relaxed"
+              >
                 When I'm not coding, you'll find me exploring my creative passions, like expressing myself through music. I believe that creativity in one area fuels innovation in others.
-              </p>
+              </TextEffect>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
       {/* Skills Section */}
-      <section className="relative py-32 px-4">
+      <section id="skills" className="relative py-32 px-4">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <TextEffect 
+              per='word' 
+              preset='fade'
+              as='h2'
+              className="text-5xl md:text-6xl font-bold text-center mb-16 text-primary"
+            >
               Technical Skills
-            </h2>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.2}>
@@ -238,9 +283,14 @@ const Index = () => {
       <section id="featured-projects" className="relative py-32 px-4">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+            <TextEffect 
+              per='word' 
+              preset='scale'
+              as='h2'
+              className="text-5xl md:text-6xl font-bold text-center mb-16 text-accent"
+            >
               Featured Projects
-            </h2>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.2}>
@@ -272,16 +322,26 @@ const Index = () => {
               titleComponent={
                 <div className="space-y-4">
                   <div className="flex items-center justify-center gap-4">
-                    <h3 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                    <TextEffect
+                      per='char'
+                      preset='blur'
+                      as='h3'
+                      className="text-4xl md:text-6xl font-bold text-primary"
+                    >
                       {project.title}
-                    </h3>
+                    </TextEffect>
                     <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                       (Live Demo)
                     </a>
                   </div>
-                  <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+                  <TextEffect
+                    per='word'
+                    preset='blur'
+                    delay={0.2}
+                    className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+                  >
                     {project.description}
-                  </p>
+                  </TextEffect>
                   <div className="flex flex-wrap gap-3 justify-center pt-4">
                     {project.tech.map((tech, i) => (
                       <span key={i} className="px-4 py-2 bg-primary/10 border border-primary/30 rounded-full text-sm text-primary">
@@ -305,12 +365,17 @@ const Index = () => {
       </section>
 
       {/* Passions Section */}
-      <section className="relative py-32 px-4">
+      <section id="passions" className="relative py-32 px-4">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <TextEffect 
+              per='word' 
+              preset='blur'
+              as='h2'
+              className="text-5xl md:text-6xl font-bold text-center mb-16 text-primary"
+            >
               Other Passions
-            </h2>
+            </TextEffect>
           </ScrollReveal>
           
           <div className="grid md:grid-cols-2 gap-8 mt-16">
@@ -322,9 +387,13 @@ const Index = () => {
                   </div>
                   <h3 className="text-3xl font-bold text-primary">Electronic Keyboard</h3>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
+                <TextEffect
+                  per='word'
+                  preset='fade'
+                  className="text-muted-foreground leading-relaxed"
+                >
                   I've been learning the electronic keyboard for the past 10 years and have completed my Grade 6 through Trinity College London. I have also composed two songs:
-                </p>
+                </TextEffect>
                 <div className="space-y-4 mt-4">
                   <div>
                     <p className="text-primary font-semibold">Auroral Beams</p>
@@ -346,12 +415,13 @@ const Index = () => {
                   </div>
                   <h3 className="text-3xl font-bold text-accent">Singing</h3>
                 </div>
-                <p className="text-muted-foreground leading-relaxed">
-                  Music has always been a vital part of my life. Singing allows me to express emotions 
-                  and connect with others in ways that transcend words. Whether it's exploring different 
-                  genres or perfecting vocal techniques, music fuels my creativity and brings balance to 
-                  my technical pursuits.
-                </p>
+                <TextEffect
+                  per='word'
+                  preset='fade'
+                  className="text-muted-foreground leading-relaxed"
+                >
+                  Music has always been a vital part of my life. Singing allows me to express emotions and connect with others in ways that transcend words. Whether it's exploring different genres or perfecting vocal techniques, music fuels my creativity and brings balance to my technical pursuits.
+                </TextEffect>
               </div>
             </ScrollReveal>
           </div>
@@ -362,15 +432,25 @@ const Index = () => {
       <section id="contact" className="relative py-32 px-4">
         <div className="max-w-3xl mx-auto text-center">
           <ScrollReveal>
-            <h2 className="text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+            <TextEffect 
+              per='word' 
+              preset='slide'
+              as='h2'
+              className="text-5xl md:text-6xl font-bold mb-8 text-primary"
+            >
               Let's Connect
-            </h2>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.2}>
-            <p className="text-xl text-muted-foreground mb-12">
+            <TextEffect
+              per='word'
+              preset='slide'
+              delay={0.2}
+              className="text-xl text-muted-foreground mb-12"
+            >
               I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
-            </p>
+            </TextEffect>
           </ScrollReveal>
           
           <ScrollReveal delay={0.4}>

@@ -43,11 +43,15 @@ export function ScrollReveal({
               y: 0,
               x: 0,
             }
-          : {}
+          : {
+              opacity: 0,
+              filter: "blur(10px)",
+              ...directions[direction],
+            }
       }
       transition={{
         duration: 0.6,
-        delay: delay,
+        delay: isInView ? delay : 0,
         ease: [0.21, 0.47, 0.32, 0.98],
       }}
       className={cn(className)}
