@@ -21,14 +21,88 @@ export function NavBar({ items, className }: NavBarProps) {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    let ticking = false
+
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768)
     }
 
+    const handleScroll = () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollPosition = window.scrollY + 100 // Adding offset for better accuracy
+
+          // Get all sections that match the nav items
+          const sections = items.map(item => {
+            const element = document.getElementById(item.url.substring(1))
+            return {
+              name: item.name,
+              element: element,
+              position: element ? element.offsetTop : 0,
+              height: element ? element.offsetHeight : 0
+            }
+          }).filter(section => section.element) // Filter out any null elements
+
+          // Find the current active section based on scroll position
+          let currentSection = sections[0]?.name || ''
+
+          for (const section of sections) {
+            if (section.position <= scrollPosition &&
+                section.position + section.height > scrollPosition) {
+              currentSection = section.name
+              break
+            }
+          }
+
+          // Special handling: Keep navbar on "Projects" tab when in "all-projects" section
+          const featuredProjectsElement = document.getElementById('featured-projects')
+          const allProjectsElement = document.getElementById('all-projects')
+
+          if (featuredProjectsElement && allProjectsElement) {
+            const featuredProjectsPosition = featuredProjectsElement.offsetTop
+            const featuredProjectsHeight = featuredProjectsElement.offsetHeight
+            const allProjectsPosition = allProjectsElement.offsetTop
+            const allProjectsHeight = allProjectsElement.offsetHeight
+
+            // Check if we're in either projects section
+            const inFeaturedProjects = featuredProjectsPosition <= scrollPosition &&
+                                     featuredProjectsPosition + featuredProjectsHeight > scrollPosition
+            const inAllProjects = allProjectsPosition <= scrollPosition &&
+                                allProjectsPosition + allProjectsHeight > scrollPosition
+
+            if (inFeaturedProjects || inAllProjects) {
+              currentSection = 'Projects'
+            }
+          }
+
+          setActiveTab(currentSection || items[0]?.name)
+          ticking = false
+        })
+        ticking = true
+      }
+    }
+
     handleResize()
     window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    
+    // Initial check in case page loads with a hash
+    if (window.location.hash) {
+      const hash = window.location.hash.substring(1)
+      const item = items.find(item => item.url === `#${hash}`)
+      if (item) {
+        setActiveTab(item.name)
+      }
+    } else {
+      // Initial check on page load
+      handleScroll()
+    }
+
+    return () => {
+      window.removeEventListener("resize", handleResize)
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [items])
 
   const handleClick = (item: NavItem) => {
     setActiveTab(item.name)
