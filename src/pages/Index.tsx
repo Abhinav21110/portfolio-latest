@@ -5,6 +5,7 @@ import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import DisplayCards from "@/components/ui/display-cards";
 import { NavBar } from "@/components/ui/tubelight-navbar";
 import { TextEffect } from "@/components/ui/text-effect";
+import { GitHubContributions } from "@/components/ui/github-contributions";
 import { Github, Linkedin, Mail, Code2, Briefcase, Heart, Keyboard, Music, Server, Database, Cloud, Palette, Layout, Smartphone, Home, User, FolderOpen, Phone, Lightbulb, Sparkles } from "lucide-react";
 
 const Index = () => {
@@ -19,6 +20,7 @@ const Index = () => {
     { name: 'Home', url: '#hero', icon: Home },
     { name: 'About', url: '#about', icon: User },
     { name: 'Skills', url: '#skills', icon: Code2 },
+    { name: 'GitHub', url: '#github', icon: Github },
     { name: 'Projects', url: '#featured-projects', icon: FolderOpen },
     { name: 'Passions', url: '#passions', icon: Music },
     { name: 'Contact', url: '#contact', icon: Phone }
@@ -278,6 +280,9 @@ const Index = () => {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* GitHub Section */}
+      <GitHubContributions username="Abhinav21110" />
 
       {/* Projects Section */}
       <section id="featured-projects" className="relative py-32 px-4">
